@@ -1,7 +1,8 @@
 // Edycja strony z tokenem GitHub. Token siedzi tylko w przeglądarce.
 const token = () => { try { return localStorage.getItem(KLUCZ_TOKENA) || ''; } catch { return ''; } };
 const DANE = {USTAWIENIA, PRZEJSCIA, SZCZEGOLY, PROGRES, PLANY, DEATHLINK, MEETUPY, FILMY, GRACZE,
-  DODANE: typeof DODANE === 'undefined' ? [] : DODANE};
+  DODANE: typeof DODANE === 'undefined' ? [] : DODANE,
+  HISTORIA: typeof HISTORIA === 'undefined' ? [] : HISTORIA};
 const BAZA = AREDL_PELNA.filter(n => !DANE.DODANE.some(d => d.nazwa === n));
 
 function odswiez(d) {
@@ -45,7 +46,16 @@ async function pobierz() {
 // zawsze zmieniamy najświeższą wersję pliku, żeby niczego nie nadpisać
 async function zmien(opis, funkcja) {
   const {dane, sha} = await pobierz();
+  const przed = JSON.parse(JSON.stringify(dane.PRZEJSCIA));
   funkcja(dane);
+  // nowo zaznaczone levele trafiają do "Ostatnich przejść" (zmiana nicku się nie liczy)
+  const dzis = new Date().toLocaleDateString('sv-SE');
+  for (const [nick, levele] of Object.entries(dane.PRZEJSCIA)) {
+    if (!przed[nick]) continue;
+    const nowe = levele.filter(n => !przed[nick].includes(n));
+    dane.HISTORIA.unshift(...nowe.map(level => ({nick, level, data: dzis})));
+  }
+  dane.HISTORIA.splice(100);
   const content = btoa(Array.from(new TextEncoder().encode(doPliku(dane)), b => String.fromCharCode(b)).join(''));
   await github({method: 'PUT', body: JSON.stringify({message: opis, content, sha, branch: 'main'})});
   odswiez(dane);
@@ -65,12 +75,12 @@ zapisz = async function (przycisk) {
 const POLA = {
   MEETUPY: ['Meetupy', 'data:date tytul miejsce opis:area'],
   FILMY: ['Filmiki', 'tytul autor link'],
-  PROGRES: ['Progresy', 'gracz level procent:number info'],
+  PROGRES: ['Progresy', 'gracz level runy info'],
   PLANY: ['Do przejścia', 'level trudnosc chetni:lista info'],
   DEATHLINK: ['Deathlink', 'level trudnosc ekipa:lista przeszli:checkbox best:number proby:number kat video'],
-  GRACZE: ['Osoby', 'nick youtube aredl avatar:file'],
+  GRACZE: ['Osoby', 'nick opis:area ulubiony sprzet discord kolor youtube aredl avatar:file'],
 };
-const ETYKIETY = {tytul: 'tytuł', trudnosc: 'trudność', chetni: 'chętni (po przecinku)', ekipa: 'osoby (po przecinku)',
+const ETYKIETY = {runy: 'runy, np. 0-39, 45-76', opis: 'o mnie', ulubiony: 'ulubiony level', sprzet: 'sprzęt (np. PC 240 Hz)', kolor: 'kolor profilu (np. #ff3fa4)', tytul: 'tytuł', trudnosc: 'trudność', chetni: 'chętni (po przecinku)', ekipa: 'osoby (po przecinku)',
   przeszli: 'przeszliśmy', proby: 'próby', kat: 'kto najczęściej ginie', avatar: 'zdjęcie profilowe', aredl: 'link do profilu AREDL', tworca: 'twórca'};
 
 const pole = (opis, v) => {
