@@ -9,35 +9,28 @@ const USTAWIENIA = {
 // Nowy level: skopiuj linijkę, wklej w dobre miejsce i zmień dane. Nie zgub przecinka na końcu.
 // Nick pisz zawsze tak samo (Kuba i kuba to dwie różne osoby).
 const AREDL = [
-  // PRZYKŁADY, podmień na swoje:
-  { nazwa: "Acheron",   tworca: "ryamu",   gracze: ["Gracz1"],           video: "" },
-  { nazwa: "Bloodbath", tworca: "Riot",    gracze: ["Gracz1", "Gracz2"], video: "" },
-  { nazwa: "Cataclysm", tworca: "Ggb0y",   gracze: ["Gracz3"],           video: "" },
+  { nazwa: "Unknown", tworca: "NineDice", gracze: ["Kuboiks"], video: "" },
 ];
 
 // PROGRESY: kto co teraz grinduje. procent to sama liczba.
 const PROGRES = [
-  { gracz: "Gracz2", level: "Acheron", procent: 47, info: "przykład: runy 47-100" },
+  // { gracz: "Klapek", level: "Acheron", procent: 47, info: "runy 47-100" },
 ];
 
 // DO PRZEJŚCIA: z tej listy losuje ruletka.
 const PLANY = [
-  { level: "Nine Circles", trudnosc: "Demon",         chetni: ["Gracz3"], info: "przykład" },
-  { level: "Cataclysm",    trudnosc: "Extreme Demon", chetni: ["Gracz2"], info: "przykład" },
+  // { level: "Nine Circles", trudnosc: "Demon", chetni: ["Roman"], info: "" },
 ];
 
 // DEATHLINK: przeszli: true albo false. kat = kto najczęściej ginie (można zostawić "").
 const DEATHLINK = [
-  { level: "Deadlocked", trudnosc: "Demon (przykład)", ekipa: ["Gracz1", "Gracz2", "Gracz3"],
-    przeszli: false, best: 62, proby: 340, kat: "Gracz3", video: "" },
+  // { level: "Deadlocked", trudnosc: "Demon", ekipa: ["Mixer", "Toffitek"], przeszli: false, best: 62, proby: 340, kat: "", video: "" },
 ];
 
 // MEETUPY: data w formacie "RRRR-MM-DD". Strona sama dzieli na nadchodzące i byłe.
 // Dłuższy tekst z enterami pisz w `takich` apostrofach (klawisz nad Tab).
 const MEETUPY = [
-  { data: "2027-01-16", tytul: "Przykładowy meetup", miejsce: "Discord",
-    opis: `Tu piszesz, co chcesz.
-Można w kilku linijkach.` },
+  // { data: "2027-01-16", tytul: "Meetup", miejsce: "Discord", opis: `Tu piszesz, co chcesz.` },
 ];
 
 // GDTUBE: wklej link z YouTube (może być "niepubliczny"). Najnowsze dawaj na GÓRĘ.
@@ -51,4 +44,19 @@ const FILMY = [
 // Nazwa levelu tak jak na liście (wielkość liter bez znaczenia). Jedna linijka = jeden gracz na jednym levelu.
 const POINTERCRATE_PROGRESY = [
   // { level: "Acheron", gracz: "Kuba", procent: 64 },
+];
+
+// EKIPA: każdy ma swój profil. youtube = link do kanału (może być "").
+const GRACZE = [
+  { nick: "Kuboiks", youtube: "" },
+  { nick: "Klapek", youtube: "" },
+  { nick: "Mikoezz", youtube: "" },
+  { nick: "Roman", youtube: "" },
+  { nick: "Adamus2200", youtube: "" },
+  { nick: "Mixer", youtube: "" },
+  { nick: "Toffitek", youtube: "" },
+  { nick: "Elbediyz", youtube: "" },
+  { nick: "ReksioNET", youtube: "" },
+  { nick: "Mostagen", youtube: "" },
+  { nick: "Mr Pepco", youtube: "" },
 ];
