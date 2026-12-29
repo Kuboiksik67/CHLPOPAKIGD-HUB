@@ -13,7 +13,7 @@ const PRZEJSCIA = {
   "Roman": ["moment", "Crowd Control", "Cataclysm", "niwa", "Through The Decay", "rauchkammer"],
   "Adamus2200": [],
   "Mixer": [],
-  "Toffitek": [],
+  "Toffitek": ["Zodiac", "Crystal", "Bloodbath", "Daydream", "Lone", "the super hotdog", "Sweater Weather", "Acu"],
   "Elbediyz": [],
   "ReksioNET": [],
   "Mostagen": [],
