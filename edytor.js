@@ -75,7 +75,7 @@ zapisz = async function (przycisk) {
 const POLA = {
   MEETUPY: ['Meetupy', 'data:date tytul miejsce opis:area'],
   FILMY: ['Filmiki', 'tytul autor link'],
-  PROGRES: ['Progresy', 'gracz level runy:runy info'],
+  PROGRES: ['Progresy', 'gracz:osoba level runy:runy info'],
   PLANY: ['Do przejścia', 'level trudnosc chetni:lista info'],
   DEATHLINK: ['Deathlink', 'level trudnosc ekipa:lista przeszli:checkbox best:number proby:number kat video'],
   GRACZE: ['Osoby', 'nick opis:area ulubiony sprzet discord kolor youtube aredl avatar:file'],
@@ -95,6 +95,7 @@ function zbierzRuny(f) {
 const pole = (opis, v) => {
   const [n, typ = 'text'] = opis.split(':'), e = ETYKIETY[n] || n;
   if (typ === 'runy') return poleRunow(v);
+  if (typ === 'osoba') return `<label>gracz<select name="${n}" required><option value="">Wybierz osobę</option>${gracze().map(g => `<option${g.nick === v ? ' selected' : ''}>${esc(g.nick)}</option>`).join('')}</select></label>`;
   const input = typ === 'area' ? `<textarea name="${n}" rows="3">${esc(v)}</textarea>`
     : typ === 'checkbox' ? `<input type="checkbox" name="${n}"${v ? ' checked' : ''}>`
     : typ === 'file' ? `<input type="file" accept="image/*" name="${n}">`
@@ -178,6 +179,7 @@ app.addEventListener('submit', async e => {
         if (lista === 'GRACZE') {
           const levele = stary ? d.PRZEJSCIA[stary.nick] || [] : [];
           if (stary) delete d.PRZEJSCIA[stary.nick];
+          if (stary && !usun) d.PROGRES.forEach(p => { if (p.gracz === stary.nick) p.gracz = nowy.nick; });
           if (!usun) d.PRZEJSCIA[nowy.nick] = levele;
         }
       });

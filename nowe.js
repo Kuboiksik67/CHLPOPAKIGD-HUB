@@ -11,10 +11,11 @@ profil = nick => {
   const g = gracze().find(x => x.nick === nick);
   if (!g) return profilZeZdjeciem(nick);
   const w = przejscia(nick);
+  const kotwica = PROGRES.some(p => p.gracz === nick) ? '<h2>Progresy</h2>' : /<p><a class="back" href="#wybierz[^]*?<h2>Przejścia<\/h2>|<h2>Przejścia<\/h2>/;
   const karta = (t, v) => v ? `<div class="card stat"><div class="dim">${t}</div><h3>${esc(v)}</h3></div>` : '';
-  return `<div style="border-top:4px solid ${/^#[0-9a-f]{6}$/i.test(g.kolor) ? g.kolor : 'var(--a)'};padding-top:16px">${profilZeZdjeciem(nick).replace('<h2>Przejścia</h2>',
+  return `<div style="border-top:4px solid ${/^#[0-9a-f]{6}$/i.test(g.kolor) ? g.kolor : 'var(--a)'};padding-top:16px">${profilZeZdjeciem(nick).replace(kotwica, m =>
     `${g.opis ? `<p class="text">${esc(g.opis)}</p>` : ''}<div class="grid">${karta('Hardest', w[0] && `${w[0].nazwa} (${miejsceAredl(w[0])})`)}${karta('Extremy', String(w.length))}${karta('Ulubiony level', g.ulubiony)}${karta('Sprzęt', g.sprzet)}${karta('Discord', g.discord)}</div>
-    ${token() ? '<p><a class="back" href="#edytuj/GRACZE">✏️ Edytuj profil</a></p>' : ''}<h2>Przejścia</h2>`)}</div>`;
+    ${token() ? '<p><a class="back" href="#edytuj/GRACZE">✏️ Edytuj profil</a></p>' : ''}${m}`)}</div>`;
 };
 
 const wybor = (id, ktory) => `<select id="${id}" aria-label="Osoba">${gracze().map((g, i) => `<option${i === ktory ? ' selected' : ''}>${esc(g.nick)}</option>`).join('')}</select>`;

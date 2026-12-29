@@ -57,10 +57,9 @@ function profil(nick) {
   if (!g) return head('Nie ma takiej osoby', '');
   const wbite = przejscia(nick), progresy = PROGRES.filter(p => p.gracz === nick), filmy = FILMY.filter(f => f.autor === nick);
   const miejsce = ranking().findIndex(r => r.nick === nick) + 1;
-  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)} (${miejsceAredl(wbite[0])})` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) +
+  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)} (${miejsceAredl(wbite[0])})` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) + (progresy.length ? `<h2>Progresy</h2>${progresy.map(p => `<div class="card"><h3>${esc(p.level)}</h3>${pasek(p)}</div>`).join('')}` : '') +
     `<p><a class="back" href="#wybierz/${encodeURIComponent(nick)}">✏️ Wybierz przejścia</a></p><h2>Przejścia</h2>${wbite.map(l => `<div class="card row"><div class="num">${miejsceAredl(l)}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
       <div class="dim">${l.tworca ? 'by ' + esc(l.tworca) : ''} ${link(l.video, '· ▶ completion')}</div></div><div class="pts">${points(l.i)} pkt</div></div>`).join('') || empty}` +
-    (progresy.length ? `<h2>Progresy</h2>${progresy.map(p => `<div class="card"><h3>${esc(p.level)}</h3>${pasek(p)}</div>`).join('')}` : '') +
     (filmy.length ? `<h2>Filmiki</h2>${filmy.map(f => `<p>${link(f.link, '▶ ' + esc(f.tytul))}</p>`).join('')}` : '');
 }
 
