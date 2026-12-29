@@ -1679,8 +1679,8 @@ const AREDL_PELNA = [
 "Through The Decay",
 "Precipitance",
 "Red World",
-"December",
 "rauchkammer",
+"December",
 "THE GLITCHTON (2P)",
 "DOUBLE DYNAMO (2P)"
 ];

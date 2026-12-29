@@ -4,18 +4,33 @@ const USTAWIENIA = {
   haslo: "Nasze extremy, deathlinki, meetupy i filmiki w jednym miejscu.",
 };
 
-// NASZE EXTREMY. Kolejności NIE musisz pilnować: strona układa je sama według AREDL.
-// Nazwę pisz tak jak na AREDL. Jeśli level przeszło kilka osób: gracze: ["Roman", "Mixer"].
-// Nick pisz tak samo jak w EKIPIE na dole.
-const AREDL = [
-  { nazwa: "Unknown", tworca: "NineDice", gracze: ["Kuboiks"], video: "" },
-  { nazwa: "moment", tworca: "Lexycat", gracze: ["Roman"], video: "" },
-  { nazwa: "Crowd Control", tworca: "", gracze: ["Roman"], video: "" },
-  { nazwa: "Cataclysm", tworca: "Ggb0y", gracze: ["Roman"], video: "" },
-  { nazwa: "niwa", tworca: "", gracze: ["Roman"], video: "" },
-  { nazwa: "Through The Decay", tworca: "spark", gracze: ["Roman"], video: "" },
-  { nazwa: "rauchkammer", tworca: "Devilmine", gracze: ["Roman"], video: "" },
-];
+// KTO CO PRZESZEDŁ. Jedna linijka = jedna osoba, nazwy leveli jak na AREDL.
+// Nie musisz pisać ręcznie: na stronie wejdź w Osoby > profil > "Wybierz przejścia",
+// zaznacz levele, skopiuj linijkę i podmień ją tutaj.
+const PRZEJSCIA = {
+  "Kuboiks": ["Unknown"],
+  "Klapek": [],
+  "Mikoezz": [],
+  "Roman": ["moment", "Crowd Control", "Cataclysm", "niwa", "Through The Decay", "rauchkammer"],
+  "Adamus2200": [],
+  "Mixer": [],
+  "Toffitek": [],
+  "Elbediyz": [],
+  "ReksioNET": [],
+  "Mostagen": [],
+  "Mr Pepco": [],
+};
+
+// DODATKI do leveli (nieobowiązkowe): twórca i link do filmiku z przejścia.
+const SZCZEGOLY = {
+  "Unknown": { tworca: "NineDice", video: "" },
+  "moment": { tworca: "Lexycat", video: "" },
+  "Crowd Control": { tworca: "", video: "" },
+  "Cataclysm": { tworca: "Ggb0y", video: "" },
+  "niwa": { tworca: "", video: "" },
+  "Through The Decay": { tworca: "spark", video: "" },
+  "rauchkammer": { tworca: "Devilmine", video: "" },
+};
 
 // PROGRESY: kto co teraz grinduje. procent to sama liczba.
 const PROGRES = [
@@ -51,7 +66,7 @@ const POINTERCRATE_PROGRESY = [
   // { level: "Acheron", gracz: "Kuba", procent: 64 },
 ];
 
-// EKIPA: każdy ma swój profil. youtube = link do kanału (może być "").
+// OSOBY: każdy ma swój profil. youtube = link do kanału (może być "").
 const GRACZE = [
   { nick: "Kuboiks", youtube: "https://www.youtube.com/@Kuboiks_GD" },
   { nick: "Klapek", youtube: "https://www.youtube.com/@Klapek.." },
