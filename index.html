@@ -74,7 +74,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:24px;border-top
 <main id="app"></main>
 <footer>Chłopaki GD Hub · nieoficjalna strona, niezwiązana z RobTop Games</footer>
 <script>document.write('<script src="dane.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="aredl.js?v=12"></script>
+<script src="aredl.js?v=13"></script>
 <script>
 // Silnik strony. Na co dzień nie musisz tu nic zmieniać, edytuj dane.js
 const app = document.getElementById('app');
@@ -118,13 +118,13 @@ const points = i => Math.max(10, Math.round(100 * Math.pow(0.95, i)));
 function ranking() {
   const r = {};
   AREDL.forEach((l, i) => l.gracze.forEach(g => {
-    r[g] ??= {nick: g, pts: 0, ile: 0, hardest: l.nazwa, miejsce: top(l)};
+    r[g] ??= {nick: g, pts: 0, ile: 0, hardest: l.nazwa, miejsce: miejsceAredl(l)};
     r[g].pts += points(i); r[g].ile++;
   }));
   return Object.values(r).sort((a, b) => b.pts - a.pts);
 }
 
-const top = l => l.aredl ? `#${l.aredl}` : '?';
+const miejsceAredl = l => l.aredl ? `#${l.aredl}` : '?';
 
 const gracze = () => typeof GRACZE === 'undefined' ? [] : GRACZE;
 const przejscia = nick => AREDL.map((l, i) => ({...l, i})).filter(l => l.gracze.includes(nick));
@@ -134,8 +134,8 @@ function profil(nick) {
   if (!g) return head('Nie ma takiej osoby', '');
   const wbite = przejscia(nick), progresy = PROGRES.filter(p => p.gracz === nick), filmy = FILMY.filter(f => f.autor === nick);
   const miejsce = ranking().findIndex(r => r.nick === nick) + 1;
-  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)} (${top(wbite[0])})` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) +
-    `<p><a class="back" href="#wybierz/${encodeURIComponent(nick)}">✏️ Wybierz przejścia</a></p><h2>Przejścia</h2>${wbite.map(l => `<div class="card row"><div class="num">${top(l)}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
+  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)} (${miejsceAredl(wbite[0])})` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) +
+    `<p><a class="back" href="#wybierz/${encodeURIComponent(nick)}">✏️ Wybierz przejścia</a></p><h2>Przejścia</h2>${wbite.map(l => `<div class="card row"><div class="num">${miejsceAredl(l)}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
       <div class="dim">${l.tworca ? 'by ' + esc(l.tworca) : ''} ${link(l.video, '· ▶ completion')}</div></div><div class="pts">${points(l.i)} pkt</div></div>`).join('') || empty}` +
     (progresy.length ? `<h2>Progresy</h2>${progresy.map(p => `<span class="tag">${esc(p.level)} · ${esc(p.procent)}%</span>`).join('')}` : '') +
     (filmy.length ? `<h2>Filmiki</h2>${filmy.map(f => `<p>${link(f.link, '▶ ' + esc(f.tytul))}</p>`).join('')}` : '');
@@ -236,12 +236,12 @@ async function zapisz(przycisk) {
 const pages = {
   osoby: ['Osoby', () => head('Osoby', 'Kliknij osobę, żeby zobaczyć profil.') + `<div class="menu">${gracze().map(g => {
     const w = przejscia(g.nick);
-    return `<a class="opt" href="#gracz/${encodeURIComponent(g.nick)}"><i>👤</i><b>${esc(g.nick)}</b><span>extremy: ${w.length}${w[0] ? ' · ' + esc(w[0].nazwa) + ' (' + top(w[0]) + ')' : ''}</span></a>`;
+    return `<a class="opt" href="#gracz/${encodeURIComponent(g.nick)}"><i>👤</i><b>${esc(g.nick)}</b><span>extremy: ${w.length}${w[0] ? ' · ' + esc(w[0].nazwa) + ' (' + miejsceAredl(w[0]) + ')' : ''}</span></a>`;
   }).join('')}</div>`],
   listy: ['Listy', () => head('Listy', 'Wszystkie nasze listy.') + kafelki(LISTY)],
   aredl: ['Extremy', () => head('Nasza lista extremów', 'Od najtrudniejszego. Tylko to, co przeszliśmy.') +
     `<input id="q" placeholder="Szukaj levelu albo nicku..." aria-label="Szukaj">` +
-    (AREDL.map((l, i) => `<div class="card row item"><div class="num">${top(l)}</div>
+    (AREDL.map((l, i) => `<div class="card row item"><div class="num">${miejsceAredl(l)}</div>
       <div class="grow"><h3>${esc(l.nazwa)}</h3><div class="dim">${l.tworca ? 'by ' + esc(l.tworca) + ' · ' : ''}${l.aredl ? '' : '⚠️ nie ma na AREDL, sprawdź nazwę'} ${link(l.video, '· ▶ completion')}</div>${tags(l.gracze)}</div>
       <div class="pts">${points(i)} pkt</div></div>`).join('') || empty)],
 
