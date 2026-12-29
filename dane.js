@@ -11,7 +11,7 @@ const PRZEJSCIA = {
   "Klapek": ["moment", "Welcome To GD News", "Crowd Control", "UNG", "Misty Mountains", "Acu"],
   "Mikoezz": ["moment", "Bloodbath", "Backlights", "Clarity", "Cataclysm", "Wavetrip", "niwa", "Acu"],
   "Roman": ["moment", "Crowd Control", "Cataclysm", "niwa", "Through The Decay", "rauchkammer"],
-  "Adamus2200": [],
+  "Adamus2200": ["Digital Descent", "Athanatos"],
   "Mixer": ["Shukketsu", "Widestep", "JRJRJR"],
   "Toffitek": ["Zodiac", "Crystal", "Bloodbath", "Daydream", "Lone", "the super hotdog", "Sweater Weather", "Acu"],
   "Elbediyz": [],
