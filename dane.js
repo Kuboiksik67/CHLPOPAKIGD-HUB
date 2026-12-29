@@ -9,14 +9,14 @@ const USTAWIENIA = {
 // Nowy level: skopiuj linijkę, wklej w dobre miejsce i zmień dane. Nie zgub przecinka na końcu.
 // Nick pisz zawsze tak samo (Kuba i kuba to dwie różne osoby).
 const AREDL = [
-  { nazwa: "Unknown", tworca: "NineDice", gracze: ["Kuboiks"], video: "" },
-  // UWAGA: kolejność poniżej jest tymczasowa, do sprawdzenia na aredl.net
-  { nazwa: "moment", tworca: "Lexycat", gracze: ["Roman"], video: "" },
-  { nazwa: "Through The Decay", tworca: "spark", gracze: ["Roman"], video: "" },
-  { nazwa: "rauchkammer", tworca: "Devilmine", gracze: ["Roman"], video: "" },
-  { nazwa: "Cataclysm", tworca: "Ggb0y", gracze: ["Roman"], video: "" },
-  { nazwa: "niwa", tworca: "", gracze: ["Roman"], video: "" },
-  { nazwa: "Crowd Control", tworca: "", gracze: ["Roman"], video: "" },
+  // aredl = miejsce w AREDL wg publicznych danych z 29.05.2025 (dziś numery są inne, kolejność orientacyjna)
+  { nazwa: "Unknown", tworca: "NineDice", gracze: ["Kuboiks"], video: "", aredl: 58 },
+  { nazwa: "moment", tworca: "Lexycat", gracze: ["Roman"], video: "", aredl: 622 },
+  { nazwa: "Crowd Control", tworca: "", gracze: ["Roman"], video: "", aredl: 975 },
+  { nazwa: "Cataclysm", tworca: "Ggb0y", gracze: ["Roman"], video: "", aredl: 1095 },
+  { nazwa: "niwa", tworca: "", gracze: ["Roman"], video: "", aredl: 1118 },
+  { nazwa: "Through The Decay", tworca: "spark", gracze: ["Roman"], video: "", aredl: 1156 },
+  { nazwa: "rauchkammer", tworca: "Devilmine", gracze: ["Roman"], video: "" }, // nie było w danych z 2025, miejsce szacowane
 ];
 
 // PROGRESY: kto co teraz grinduje. procent to sama liczba.
