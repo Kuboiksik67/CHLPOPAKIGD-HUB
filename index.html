@@ -44,6 +44,7 @@ summary,label.pick{cursor:pointer}summary .num{display:inline-block;min-width:74
 .strony{display:flex;gap:10px;justify-content:center;margin:14px 0}
 select{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 button:disabled{opacity:.4;cursor:default}
+form.card{margin:12px 0}form label{display:block;margin-bottom:8px}label input[type=checkbox]{width:auto;margin-left:8px}textarea{width:100%;font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.foto{width:80px;height:80px;border-radius:50%;object-fit:cover;align-self:center}
 .bar{height:12px;border-radius:99px;background:#2a2460;overflow:hidden;margin:8px 0}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--ok))}
 button{font-family:'Russo One',sans-serif;font-size:17px;border:0;border-radius:12px;padding:13px 26px;cursor:pointer;color:#08061a;background:linear-gradient(90deg,var(--c),var(--b))}
@@ -74,7 +75,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:24px;border-top
 <main id="app"></main>
 <footer>Chłopaki GD Hub · nieoficjalna strona, niezwiązana z RobTop Games</footer>
 <script>document.write('<script src="dane.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="aredl.js?v=13"></script>
+<script src="aredl.js?v=14"></script>
 <script>
 // Silnik strony. Na co dzień nie musisz tu nic zmieniać, edytuj dane.js
 const app = document.getElementById('app');
@@ -110,6 +111,7 @@ function przelicz() {
   });
   AREDL.sort((a, b) => (a.aredl ?? 1e9) - (b.aredl ?? 1e9));
 }
+if (typeof DODANE !== 'undefined') DODANE.forEach(l => AREDL_PELNA.splice(l.miejsce - 1, 0, l.nazwa));
 przelicz();
 
 // punkty: #1 = 100 pkt, każde kolejne miejsce trochę mniej
@@ -363,5 +365,6 @@ app.addEventListener('click', e => {
 addEventListener('hashchange', show);
 show();
 </script>
+<script src="edytor.js?v=14"></script>
 </body>
 </html>
