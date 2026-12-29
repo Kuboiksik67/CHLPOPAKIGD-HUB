@@ -36,6 +36,7 @@ const PLANY = [
 ];
 
 const DEATHLINK = [
+  {"level":"Crazy II","trudnosc":"Insane Demon","ekipa":["Toffitek","ReksioNET"],"przeszli":true,"best":0,"proby":0,"kat":"","video":""},
 ];
 
 const MEETUPY = [
