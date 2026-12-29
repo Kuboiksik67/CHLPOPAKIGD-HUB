@@ -9,7 +9,7 @@ const USTAWIENIA = {
 const PRZEJSCIA = {
   "Kuboiks": ["UNKNOWN", "ZOOOOOOOOOOOOOOOOOOM", "Clown Control", "XtC", "Extremoduro", "JRJRJR", "doradura", "Crowd Control", "UNG", "CICADA3302", "Allegiance", "HyperSonic", "Melon River", "Phantasmagoria (Janucha)", "Robi", "AcropoliX", "iridium", "Uprise", "Clarity", "Disruption", "Tung Tung Sahurcles", "Dark Odyssey", "Cerebral Torment", "Final Round", "Anya III", "Forbidden Isle", "The Lost Existence", "XxXxXxXxXxX", "Snowdrift", "CONVOLVER", "Cataclysm", "2MYCORE", "Voluto", "goober land", "GLISTEN", "Cognitive Capacity", "2 0", "Azurite (Sillow)", "TANTRUM", "Mizureta", "Misty Mountains", "niwa", "Prismatic", "Bang Gang (2P)", "Raindance", "BRUTAL", "troll level", "Lone", "PARADISE POINT", "the super hotdog", "Sweater Weather", "squeak", "Acu", "Through The Decay", "Precipitance", "Red World", "rauchkammer"],
   "Klapek": ["moment", "Welcome To GD News", "Crowd Control", "UNG", "Misty Mountains", "Acu"],
-  "Mikoezz": [],
+  "Mikoezz": ["moment", "Bloodbath", "Backlights", "Clarity", "Cataclysm", "Wavetrip", "niwa", "Acu"],
   "Roman": ["moment", "Crowd Control", "Cataclysm", "niwa", "Through The Decay", "rauchkammer"],
   "Adamus2200": [],
   "Mixer": [],
