@@ -10,6 +10,13 @@ const USTAWIENIA = {
 // Nick pisz zawsze tak samo (Kuba i kuba to dwie różne osoby).
 const AREDL = [
   { nazwa: "Unknown", tworca: "NineDice", gracze: ["Kuboiks"], video: "" },
+  // UWAGA: kolejność poniżej jest tymczasowa, do sprawdzenia na aredl.net
+  { nazwa: "moment", tworca: "Lexycat", gracze: ["Roman"], video: "" },
+  { nazwa: "Through The Decay", tworca: "spark", gracze: ["Roman"], video: "" },
+  { nazwa: "rauchkammer", tworca: "Devilmine", gracze: ["Roman"], video: "" },
+  { nazwa: "Cataclysm", tworca: "Ggb0y", gracze: ["Roman"], video: "" },
+  { nazwa: "niwa", tworca: "", gracze: ["Roman"], video: "" },
+  { nazwa: "Crowd Control", tworca: "", gracze: ["Roman"], video: "" },
 ];
 
 // PROGRESY: kto co teraz grinduje. procent to sama liczba.
@@ -48,15 +55,15 @@ const POINTERCRATE_PROGRESY = [
 
 // EKIPA: każdy ma swój profil. youtube = link do kanału (może być "").
 const GRACZE = [
-  { nick: "Kuboiks", youtube: "" },
-  { nick: "Klapek", youtube: "" },
-  { nick: "Mikoezz", youtube: "" },
+  { nick: "Kuboiks", youtube: "https://www.youtube.com/@Kuboiks_GD" },
+  { nick: "Klapek", youtube: "https://www.youtube.com/@Klapek.." },
+  { nick: "Mikoezz", youtube: "https://www.youtube.com/@Mikooez" },
   { nick: "Roman", youtube: "" },
-  { nick: "Adamus2200", youtube: "" },
-  { nick: "Mixer", youtube: "" },
-  { nick: "Toffitek", youtube: "" },
+  { nick: "Adamus2200", youtube: "https://www.youtube.com/@Adamus2200" },
+  { nick: "Mixer", youtube: "", aredl: "https://aredl.net/profile/user/mixergmd" },
+  { nick: "Toffitek", youtube: "https://www.youtube.com/@Toffitek" },
   { nick: "Elbediyz", youtube: "" },
-  { nick: "ReksioNET", youtube: "" },
-  { nick: "Mostagen", youtube: "" },
+  { nick: "ReksioNET", youtube: "https://www.youtube.com/@ReksioNE7" },
+  { nick: "Mostagen", youtube: "https://www.youtube.com/@Mostagen" },
   { nick: "Mr Pepco", youtube: "" },
 ];
