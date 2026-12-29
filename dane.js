@@ -8,7 +8,7 @@ const PRZEJSCIA = {
   "Klapek": ["moment","Welcome To GD News","Crowd Control","UNG","Misty Mountains","Acu"],
   "Mikoezz": ["moment","Bloodbath","Backlights","Clarity","Cataclysm","Wavetrip","niwa","Acu"],
   "Roman": ["moment","Crowd Control","Cataclysm","niwa","Through The Decay","rauchkammer"],
-  "Adamus2200": ["Digital Descent","Athanatos","Bloodbath","aftermath","Heartbeat (KrmaL)","Pumped Up Kicks","Broken Signal","Tech Manifestation","SHINE","Red World Rebirth","doradura","iridium","Tung Tung Sahurcles","Forbidden Isle","The Lost Existence","Cognitive Capacity","TANTRUM","Prismatic","Bang Gang (2P)","Sweater Weather","Acu","Through The Decay","Red World"],
+  "Adamus2200": ["Digital Descent","Athanatos","Bloodbath","aftermath","Heartbeat (KrmaL)","Pumped Up Kicks","Broken Signal","Tech Manifestation","SHINE","Red World Rebirth","doradura","Robi","iridium","Tung Tung Sahurcles","Forbidden Isle","The Lost Existence","Cognitive Capacity","TANTRUM","Prismatic","Bang Gang (2P)","Sweater Weather","Acu","Through The Decay","Red World"],
   "Mixer": ["Shukketsu","Widestep","JRJRJR"],
   "Toffitek": ["Zodiac","Crystal","Bloodbath","Daydream","Lone","the super hotdog","Sweater Weather","Acu"],
   "Elbediyz": [],
