@@ -7,7 +7,7 @@ const USTAWIENIA = {
 // KTO CO PRZESZEDŁ. Jedna linijka = jedna osoba, nazwy leveli jak na AREDL.
 // Najwygodniej: na stronie Osoby > profil > "Wybierz przejścia" > zaznacz > Zapisz.
 const PRZEJSCIA = {
-  "Kuboiks": ["UNKNOWN", "Acu"],
+  "Kuboiks": ["UNKNOWN", "Bang Gang (2P)", "Raindance", "BRUTAL", "troll level", "Lone", "PARADISE POINT", "the super hotdog", "Sweater Weather", "squeak", "Acu", "Through The Decay", "Precipitance", "Red World", "rauchkammer"],
   "Klapek": [],
   "Mikoezz": [],
   "Roman": ["moment", "Crowd Control", "Cataclysm", "niwa", "Through The Decay", "rauchkammer"],
