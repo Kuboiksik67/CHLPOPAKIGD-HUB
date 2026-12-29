@@ -12,7 +12,7 @@ const PRZEJSCIA = {
   "Mixer": ["Shukketsu","Widestep","JRJRJR"],
   "Toffitek": ["Zodiac","Crystal","Bloodbath","Daydream","Lone","the super hotdog","Sweater Weather","Acu"],
   "Elbediyz": [],
-  "ReksioNET": [],
+  "ReksioNET": ["moment","Evangelion","Once Again","Backlights","Acu"],
   "Mostagen": ["ECSTASY (Filqh)","Warning","JRJRJR","Crowd Control","OXI","Melon River","Cataclysm","9blue","niwa"],
   "Mr Pepco": ["Cat Planet","Sweater Weather","Acu"],
 };
