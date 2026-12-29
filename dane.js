@@ -46,3 +46,9 @@ const FILMY = [
   // { tytul: "Mój pierwszy extreme!", autor: "Gracz1", link: "https://youtu.be/XXXXXXXXXXX" },
 ];
 
+
+// POINTERCRATE: nasze progresy i przejścia. procent: 100 = przeszliśmy.
+// Nazwa levelu tak jak na liście (wielkość liter bez znaczenia). Jedna linijka = jeden gracz na jednym levelu.
+const POINTERCRATE_PROGRESY = [
+  // { level: "Acheron", gracz: "Kuba", procent: 64 },
+];
