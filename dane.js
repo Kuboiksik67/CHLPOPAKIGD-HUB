@@ -4,7 +4,7 @@ const USTAWIENIA = {
 };
 
 const PRZEJSCIA = {
-  "Kuboiks": ["UNKNOWN","Cobwebs","CITRA","Ploink","Arctic Lights","Wasureta","OVERKILL","Sonic Wave","Catalyze","Crystal","Black Blizzard","Dolos","WcropoliX","Sakupen Hell","Aura (Ka1sa)","moment","Azurite (royen)","gravity","Bloodbath","Prismatic Haze","Conical Depression","EKO","lunar","Digital Disarray","aftermath","Godspeed","Betelgeuse","Evangelion","SLAY MOMENT","Heartbeat (KrmaL)","Wacky McWhackface v2","Welcome To GD News","1330X","Convulsing Light","RIVERS OF NAZARETH","Shukufuku","Once Again","Falling Up","Quadratic Function","The Ultimate Phase","Broken Signal","Volume","reverence","Bored Walk","ZOOOOOOOOOOOOOOOOOOM","Clown Control","XtC","Extremoduro","doradura","Crowd Control","UNG","CICADA3302","Allegiance","HyperSonic","Melon River","Phantasmagoria (Janucha)","Robi","AcropoliX","iridium","Uprise","Clarity","Disruption","Tung Tung Sahurcles","Dark Odyssey","Cerebral Torment","Final Round","Anya III","Forbidden Isle","The Lost Existence","XxXxXxXxXxX","Snowdrift","CONVOLVER","Cataclysm","2MYCORE","Voluto","goober land","GLISTEN","Cognitive Capacity","2 0","Azurite (Sillow)","TANTRUM","Mizureta","Misty Mountains","niwa","Prismatic","Bang Gang (2P)","Raindance","BRUTAL","troll level","Lone","PARADISE POINT","the super hotdog","Sweater Weather","squeak","Acu","Through The Decay","Precipitance","Red World","rauchkammer"],
+  "Kuboiks": ["UNKNOWN","Cobwebs","CITRA","Ploink","Arctic Lights","Wasureta","OVERKILL","Sonic Wave","Catalyze","Crystal","Black Blizzard","Dolos","WcropoliX","Sakupen Hell","Aura (Ka1sa)","moment","Azurite (royen)","gravity","Bloodbath","Prismatic Haze","Conical Depression","EKO","lunar","Digital Disarray","aftermath","Godspeed","Betelgeuse","Evangelion","SLAY MOMENT","Heartbeat (KrmaL)","Wacky McWhackface v2","Welcome To GD News","1330X","Convulsing Light","RIVERS OF NAZARETH","Shukufuku","Once Again","Falling Up","Quadratic Function","The Ultimate Phase","Broken Signal","Volume","reverence","Bored Walk","ZOOOOOOOOOOOOOOOOOOM","Clown Control","XtC","Extremoduro","JRJRJR","doradura","Crowd Control","UNG","CICADA3302","Allegiance","HyperSonic","Melon River","Phantasmagoria (Janucha)","Robi","AcropoliX","iridium","Uprise","Clarity","Disruption","Tung Tung Sahurcles","Dark Odyssey","Cerebral Torment","Final Round","Anya III","Forbidden Isle","The Lost Existence","XxXxXxXxXxX","Snowdrift","CONVOLVER","Cataclysm","2MYCORE","Voluto","goober land","GLISTEN","Cognitive Capacity","2 0","Azurite (Sillow)","TANTRUM","Mizureta","Misty Mountains","niwa","Prismatic","Bang Gang (2P)","Raindance","BRUTAL","troll level","Lone","PARADISE POINT","the super hotdog","Sweater Weather","squeak","Acu","Through The Decay","Precipitance","Red World","rauchkammer"],
   "Klapek": ["moment","Welcome To GD News","Crowd Control","UNG","Misty Mountains","Acu"],
   "Mikoezz": ["moment","Bloodbath","Backlights","Clarity","Cataclysm","Wavetrip","niwa","Acu"],
   "Roman": ["moment","Crowd Control","Cataclysm","niwa","Through The Decay","rauchkammer"],
@@ -60,4 +60,8 @@ const GRACZE = [
 ];
 
 const DODANE = [
+];
+
+const HISTORIA = [
+  {"nick":"Kuboiks","level":"JRJRJR","data":"2026-12-30"},
 ];
