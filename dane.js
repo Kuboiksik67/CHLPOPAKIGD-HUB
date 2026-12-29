@@ -63,6 +63,5 @@ const GRACZE = [
   { nick: "Elbediyz", youtube: "" },
   { nick: "ReksioNET", youtube: "https://www.youtube.com/@ReksioNE7" },
   { nick: "Mostagen", youtube: "https://www.youtube.com/@Mostagen" },
-  { nick: "Mr Pepco", youtube: "" },
-  { nick: "xproq", youtube: "https://www.youtube.com/@xproqziomalll/videos" },
+  { nick: "Mr Pepco", youtube: "https://www.youtube.com/@xproqziomalll/videos" },
 ];
