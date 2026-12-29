@@ -55,19 +55,23 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:24px;border-top
 @media(max-width:520px){.opt{width:calc(50% - 8px)}}
 .tag.done{background:#14533a;color:var(--ok)}
 .sub+.menu{margin-top:0}
+.tag a{display:inline-block;color:var(--a);font-weight:800}
+.tag a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <footer>Chłopaki GD Hub · nieoficjalna strona, niezwiązana z RobTop Games</footer>
-<script src="dane.js?v=6"></script>
-<script src="pointercrate.js?v=6"></script>
-<script src="aredl.js?v=6"></script>
+<script src="dane.js?v=7"></script>
+<script src="pointercrate.js?v=7"></script>
+<script src="aredl.js?v=7"></script>
 <script>
 // Silnik strony. Na co dzień nie musisz tu nic zmieniać, edytuj dane.js
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tags = list => (list || []).map(g => `<span class="tag">${esc(g)}</span>`).join('');
+// nick osoby z EKIPY jest klikalny i prowadzi do profilu
+const osoba = g => gracze().some(x => x.nick === g) ? `<a href="#gracz/${encodeURIComponent(g)}">${esc(g)}</a>` : esc(g);
+const tags = list => (list || []).map(g => `<span class="tag">${osoba(g)}</span>`).join('');
 const link = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : '';
 const head = (t, s) => `<h1>${t}</h1><p class="sub">${s}</p>`;
 const empty = '<p class="sub">Jeszcze nic tu nie ma.</p>';
@@ -143,7 +147,7 @@ const pages = {
 
   ranking: ['Ranking', () => head('Ranking graczy', 'Liczy się sam z listy extremów.') +
     (ranking().map((g, i) => `<div class="card row"><div class="num">#${i + 1}</div>
-      <div class="grow"><h3>${esc(g.nick)}</h3><div class="dim">extremy: ${g.ile} · hardest: ${esc(g.hardest)}</div></div>
+      <div class="grow"><h3>${osoba(g.nick)}</h3><div class="dim">extremy: ${g.ile} · hardest: ${esc(g.hardest)}</div></div>
       <div class="pts">${g.pts} pkt</div></div>`).join('') || empty)],
 
   progres: ['Progresy', () => head('Aktualne progresy', 'Kto co teraz grinduje.') +
