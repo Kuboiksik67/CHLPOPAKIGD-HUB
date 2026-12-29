@@ -28,6 +28,7 @@ const SZCZEGOLY = {
 };
 
 const PROGRES = [
+  {"gracz":"Roman","level":"Sakupen Circles","procent":0,"info":""},
 ];
 
 const PLANY = [
