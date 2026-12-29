@@ -41,7 +41,9 @@ summary,label.pick{cursor:pointer}summary .num{display:inline-block;min-width:74
 .pick input{width:auto;margin:0 10px 0 0}
 .pick:has(:checked){border-color:var(--ok);background:#10392b}
 .panel{position:sticky;top:8px;z-index:1;margin-bottom:16px}
-textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.strony{display:flex;gap:10px;justify-content:center;margin:14px 0}
+select{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+button:disabled{opacity:.4;cursor:default}
 .bar{height:12px;border-radius:99px;background:#2a2460;overflow:hidden;margin:8px 0}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--ok))}
 button{font-family:'Russo One',sans-serif;font-size:17px;border:0;border-radius:12px;padding:13px 26px;cursor:pointer;color:#08061a;background:linear-gradient(90deg,var(--c),var(--b))}
@@ -71,9 +73,8 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:24px;border-top
 <body>
 <main id="app"></main>
 <footer>Chłopaki GD Hub · nieoficjalna strona, niezwiązana z RobTop Games</footer>
-<script src="dane.js?v=10"></script>
-<script src="pointercrate.js?v=10"></script>
-<script src="aredl.js?v=10"></script>
+<script>document.write('<script src="dane.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="aredl.js?v=12"></script>
 <script>
 // Silnik strony. Na co dzień nie musisz tu nic zmieniać, edytuj dane.js
 const app = document.getElementById('app');
@@ -89,23 +90,27 @@ const date = d => new Date(d + 'T12:00').toLocaleDateString('pl-PL', {day:'numer
 // z PRZEJSCIA w dane.js budujemy listę naszych extremów (level -> kto przeszedł)
 const klucz = s => String(s).trim().toLowerCase();
 const mapa = new Map();
-for (const [nick, levele] of Object.entries(PRZEJSCIA)) for (const n of levele) {
-  const k = klucz(n);
-  if (!mapa.has(k)) {
-    const s = Object.entries(SZCZEGOLY).find(([x]) => klucz(x) === k)?.[1] || {};
-    mapa.set(k, {nazwa: n, tworca: s.tworca || '', video: s.video || '', gracze: []});
+const AREDL = [];
+function przelicz() {
+  mapa.clear();
+  for (const [nick, levele] of Object.entries(PRZEJSCIA)) for (const n of levele) {
+    const k = klucz(n);
+    if (!mapa.has(k)) {
+      const s = Object.entries(SZCZEGOLY).find(([x]) => klucz(x) === k)?.[1] || {};
+      mapa.set(k, {nazwa: n, tworca: s.tworca || '', video: s.video || '', gracze: []});
+    }
+    if (!mapa.get(k).gracze.includes(nick)) mapa.get(k).gracze.push(nick);
   }
-  if (!mapa.get(k).gracze.includes(nick)) mapa.get(k).gracze.push(nick);
+  // miejsca z pełnej listy AREDL i sortowanie naszych extremów
+  AREDL.length = 0;
+  AREDL.push(...mapa.values());
+  AREDL.forEach(l => {
+    const i = AREDL_PELNA.findIndex(x => klucz(x) === klucz(l.nazwa));
+    l.aredl = i < 0 ? null : i + 1;
+  });
+  AREDL.sort((a, b) => (a.aredl ?? 1e9) - (b.aredl ?? 1e9));
 }
-const AREDL = [...mapa.values()];
-
-// miejsca z pełnej listy AREDL i sortowanie naszych extremów
-AREDL.forEach(l => {
-  const n = l.nazwa.trim().toLowerCase();
-  const i = AREDL_PELNA.findIndex(x => x.toLowerCase() === n);
-  l.aredl = i < 0 ? null : i + 1;
-});
-AREDL.sort((a, b) => (a.aredl ?? 1e9) - (b.aredl ?? 1e9));
+przelicz();
 
 // punkty: #1 = 100 pkt, każde kolejne miejsce trochę mniej
 const points = i => Math.max(10, Math.round(100 * Math.pow(0.95, i)));
@@ -113,30 +118,13 @@ const points = i => Math.max(10, Math.round(100 * Math.pow(0.95, i)));
 function ranking() {
   const r = {};
   AREDL.forEach((l, i) => l.gracze.forEach(g => {
-    r[g] ??= {nick: g, pts: 0, ile: 0, hardest: l.nazwa};
+    r[g] ??= {nick: g, pts: 0, ile: 0, hardest: l.nazwa, miejsce: top(l)};
     r[g].pts += points(i); r[g].ile++;
   }));
   return Object.values(r).sort((a, b) => b.pts - a.pts);
 }
 
-function pointercrate() {
-  // extremy z naszej listy liczą się tu same jako 100%
-  const zListy = AREDL.flatMap(l => l.gracze.map(g => ({level: l.nazwa, gracz: g, procent: 100})));
-  const reczne = typeof POINTERCRATE_PROGRESY === 'undefined' ? [] : POINTERCRATE_PROGRESY;
-  const nasze = [...zListy, ...reczne.filter(p => !zListy.some(z => z.gracz === p.gracz && z.level.toLowerCase() === p.level.toLowerCase()))];
-  const lista = POINTERCRATE.map((l, i) => ({...l, nr: i + 1,
-    wpisy: nasze.filter(p => klucz(p.level) === klucz(l.nazwa)).sort((a, b) => b.procent - a.procent)}));
-  const nieznane = reczne.filter(p => !POINTERCRATE.some(l => klucz(l.nazwa) === klucz(p.level)));
-  const wiersz = l => `<div class="card row item"><div class="num">#${l.nr}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
-    <div class="dim">by ${esc(l.tworca)}</div>${l.wpisy.map(p =>
-      `<span class="tag ${p.procent >= 100 ? 'done' : ''}">${esc(p.gracz)} · ${p.procent >= 100 ? '✅ 100%' : esc(p.procent) + '%'}</span>`).join('')}</div></div>`;
-  const mamy = lista.filter(l => l.wpisy.length), brak = lista.filter(l => !l.wpisy.length);
-  return head('Pointercrate TOP 150', 'Stan listy z 29.12.2026.') +
-    `<input id="q" placeholder="Szukaj levelu albo nicku..." aria-label="Szukaj">` +
-    (nieznane.length ? `<p class="sub">⚠️ Nie ma na liście (sprawdź nazwę): ${nieznane.map(p => esc(p.level)).join(', ')}</p>` : '') +
-    `<h2>Przeszliśmy lub mamy progres (${mamy.length})</h2>${mamy.map(wiersz).join('') || empty}
-     <h2>Jeszcze nie przeszliśmy (${brak.length})</h2>${brak.map(wiersz).join('')}`;
-}
+const top = l => l.aredl ? `#${l.aredl}` : '?';
 
 const gracze = () => typeof GRACZE === 'undefined' ? [] : GRACZE;
 const przejscia = nick => AREDL.map((l, i) => ({...l, i})).filter(l => l.gracze.includes(nick));
@@ -146,57 +134,129 @@ function profil(nick) {
   if (!g) return head('Nie ma takiej osoby', '');
   const wbite = przejscia(nick), progresy = PROGRES.filter(p => p.gracz === nick), filmy = FILMY.filter(f => f.autor === nick);
   const miejsce = ranking().findIndex(r => r.nick === nick) + 1;
-  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)}` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) +
-    `<p><a class="back" href="#wybierz/${encodeURIComponent(nick)}">✏️ Wybierz przejścia</a></p><h2>Przejścia</h2>${wbite.map(l => `<div class="card row"><div class="num">#${l.i + 1}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
+  return head(esc(nick), `Extremy: ${wbite.length}${miejsce ? ` · #${miejsce} w rankingu` : ''}${wbite[0] ? ` · hardest: ${esc(wbite[0].nazwa)} (${top(wbite[0])})` : ''} ${link(g.youtube, '· ▶ YouTube')} ${link(g.aredl, '· AREDL')}`) +
+    `<p><a class="back" href="#wybierz/${encodeURIComponent(nick)}">✏️ Wybierz przejścia</a></p><h2>Przejścia</h2>${wbite.map(l => `<div class="card row"><div class="num">${top(l)}</div><div class="grow"><h3>${esc(l.nazwa)}</h3>
       <div class="dim">${l.tworca ? 'by ' + esc(l.tworca) : ''} ${link(l.video, '· ▶ completion')}</div></div><div class="pts">${points(l.i)} pkt</div></div>`).join('') || empty}` +
     (progresy.length ? `<h2>Progresy</h2>${progresy.map(p => `<span class="tag">${esc(p.level)} · ${esc(p.procent)}%</span>`).join('')}` : '') +
     (filmy.length ? `<h2>Filmiki</h2>${filmy.map(f => `<p>${link(f.link, '▶ ' + esc(f.tytul))}</p>`).join('')}` : '');
 }
 
-// wybierak: zaznaczasz levele, dostajesz gotową linijkę do dane.js
+// listy po 50 leveli; szukajka przeszukuje całość
+const NA_STRONE = 50;
+let widok = null, strona = 0, fraza = '', wybrane = new Set();
+const miejsca = new Map(AREDL_PELNA.map((n, i) => [klucz(n), i + 1]));
+const numer = n => miejsca.has(klucz(n)) ? '#' + miejsca.get(klucz(n)) : '?';
+const szukajka = () => `<input id="s" placeholder="Szukaj na całej liście..." aria-label="Szukaj"><div id="wyniki"></div>`;
+
+function wyniki() {
+  const box = app.querySelector('#wyniki');
+  if (!box) return;
+  const pasuje = widok.wszystkie.filter(n => widok.tekst(n).toLowerCase().includes(fraza));
+  const ile = Math.max(1, Math.ceil(pasuje.length / NA_STRONE));
+  strona = Math.min(Math.max(strona, 0), ile - 1);
+  const nawigacja = `<div class="strony"><button data-idz="-1"${strona ? '' : ' disabled'}>←</button>
+    <select aria-label="Strona">${Array.from({length: ile}, (_, i) => `<option value="${i}"${i === strona ? ' selected' : ''}>Strona ${i + 1} z ${ile}</option>`).join('')}</select>
+    <button data-idz="1"${strona < ile - 1 ? '' : ' disabled'}>→</button></div>`;
+  box.innerHTML = nawigacja + (pasuje.slice(strona * NA_STRONE, (strona + 1) * NA_STRONE).map(widok.rysuj).join('') || empty) + nawigacja;
+}
+
+// wybierak: zaznaczasz levele i zapisujesz do dane.js
 function wybierz(nick) {
   if (!gracze().some(x => x.nick === nick)) return head('Nie ma takiej osoby', '');
   const ma = PRZEJSCIA[nick] || [];
-  const znane = new Set(AREDL_PELNA.map(klucz)), moje = new Set(ma.map(klucz));
-  const wszystkie = [...ma.filter(n => !znane.has(klucz(n))), ...AREDL_PELNA];
-  return head('Przejścia: ' + esc(nick), 'Zaznacz levele, skopiuj linijkę, podmień ją w dane.js i daj Commit changes. Dopiero wtedy zobaczą to wszyscy.') +
-    `<div class="card panel" data-nick="${esc(nick)}"><textarea id="linia" rows="3" readonly aria-label="Linijka do dane.js"></textarea>
-      <button id="kopiuj">Kopiuj linijkę</button> <a href="https://github.com/Kuboiksik67/CHLPOPAKIGD-HUB/edit/main/dane.js" target="_blank" rel="noopener">Otwórz dane.js ↗</a></div>
-    <input id="q" placeholder="Szukaj levelu..." aria-label="Szukaj">` +
-    wszystkie.map(n => `<label class="card item pick"><input type="checkbox" value="${esc(n)}"${moje.has(klucz(n)) ? ' checked' : ''}> ${esc(n)}</label>`).join('');
+  wybrane = new Set(ma.map(klucz));
+  const wszystkie = [...ma.filter(n => !miejsca.has(klucz(n))), ...AREDL_PELNA];
+  widok = {wszystkie, tekst: n => n, rysuj: n =>
+    `<label class="card pick"><input type="checkbox" value="${esc(n)}"${wybrane.has(klucz(n)) ? ' checked' : ''}> <b>${numer(n)}</b> ${esc(n)}</label>`};
+  return head('Przejścia: ' + esc(nick), 'Zaznacz levele i kliknij Zapisz.') +
+    `<div class="card panel" data-nick="${esc(nick)}">
+      <p>Zaznaczone: <b id="licznik">${wybrane.size}</b></p>
+      <button id="zapisz">💾 Zapisz</button> <button id="zapomnij">Wyloguj klucz</button>
+      <div id="logowanie" hidden><p class="dim">Wklej swój token GitHub. Zostanie tylko w tej przeglądarce.</p>
+        <input id="token" type="password" autocomplete="off" aria-label="Token GitHub"></div>
+      <p id="status" aria-live="polite"></p></div>` + szukajka();
 }
 
-function linijka() {
-  const p = app.querySelector('.panel');
-  if (!p) return;
-  const zazn = [...app.querySelectorAll('.pick input:checked')].map(c => JSON.stringify(c.value));
-  app.querySelector('#linia').value = `  ${JSON.stringify(p.dataset.nick)}: [${zazn.join(', ')}],`;
+// zapis: pobiera dane.js z GitHuba, podmienia linijkę tej osoby i robi commit
+const API = 'https://api.github.com/repos/Kuboiksik67/CHLPOPAKIGD-HUB/contents/dane.js';
+const KLUCZ_TOKENA = 'gdhub_token';
+
+function podmien(kod, nick, levele) {
+  const start = kod.indexOf('const PRZEJSCIA = {'), koniec = kod.indexOf('\n};', start);
+  if (start < 0 || koniec < 0) throw new Error('Nie znalazłem PRZEJSCIA w dane.js');
+  const linia = `${JSON.stringify(nick)}: [${levele.map(n => JSON.stringify(n)).join(', ')}],`;
+  const n = nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wzor = new RegExp(`["']${n}["']\\s*:\\s*\\[(?:\\s|,|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|//[^\\n]*)*\\],?`);
+  let blok = kod.slice(start, koniec);
+  blok = wzor.test(blok) ? blok.replace(wzor, () => linia) : blok.replace('{', () => '{\n  ' + linia);
+  return kod.slice(0, start) + blok + kod.slice(koniec);
+}
+
+async function zapisz(przycisk) {
+  const nick = app.querySelector('.panel').dataset.nick;
+  const status = app.querySelector('#status'), pole = app.querySelector('#token');
+  let token = pole.value.trim();
+  try { token ||= localStorage.getItem(KLUCZ_TOKENA) || ''; } catch {}
+  if (!token) {
+    app.querySelector('#logowanie').hidden = false;
+    status.textContent = 'Wklej token i kliknij Zapisz jeszcze raz.';
+    return;
+  }
+  const levele = widok.wszystkie.filter(n => wybrane.has(klucz(n)));
+  const naglowki = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'};
+  przycisk.disabled = true;
+  status.textContent = 'Zapisuję...';
+  try {
+    const sprawdz = r => {
+      if (r.ok) return r.json();
+      if (r.status === 401) { try { localStorage.removeItem(KLUCZ_TOKENA); } catch {} app.querySelector('#logowanie').hidden = false; pole.value = ''; throw new Error('Zły lub wygasły token.'); }
+      if (r.status === 403 || r.status === 404) throw new Error('Ten token nie ma prawa zapisu do repo.');
+      if (r.status === 409) throw new Error('Ktoś właśnie zmienił plik, kliknij Zapisz jeszcze raz.');
+      throw new Error('GitHub: błąd ' + r.status);
+    };
+    const plik = await fetch(API + '?ref=main', {headers: naglowki, cache: 'no-store'}).then(sprawdz);
+    const stary = new TextDecoder().decode(Uint8Array.from(atob(plik.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    const nowy = podmien(stary, nick, levele);
+    const content = btoa(Array.from(new TextEncoder().encode(nowy), b => String.fromCharCode(b)).join(''));
+    await fetch(API, {method: 'PUT', headers: naglowki,
+      body: JSON.stringify({message: 'Przejścia: ' + nick, content, sha: plik.sha, branch: 'main'})}).then(sprawdz);
+    try { localStorage.setItem(KLUCZ_TOKENA, token); } catch {}
+    pole.value = '';
+    app.querySelector('#logowanie').hidden = true;
+    PRZEJSCIA[nick] = levele;
+    przelicz();
+    status.textContent = 'Zapisane ✅ Inni zobaczą to za 1-2 minuty.';
+  } catch (e) {
+    status.textContent = '❌ ' + e.message;
+  } finally {
+    przycisk.disabled = false;
+  }
 }
 
 const pages = {
   osoby: ['Osoby', () => head('Osoby', 'Kliknij osobę, żeby zobaczyć profil.') + `<div class="menu">${gracze().map(g => {
     const w = przejscia(g.nick);
-    return `<a class="opt" href="#gracz/${encodeURIComponent(g.nick)}"><i>👤</i><b>${esc(g.nick)}</b><span>extremy: ${w.length}${w[0] ? ' · ' + esc(w[0].nazwa) : ''}</span></a>`;
+    return `<a class="opt" href="#gracz/${encodeURIComponent(g.nick)}"><i>👤</i><b>${esc(g.nick)}</b><span>extremy: ${w.length}${w[0] ? ' · ' + esc(w[0].nazwa) + ' (' + top(w[0]) + ')' : ''}</span></a>`;
   }).join('')}</div>`],
   listy: ['Listy', () => head('Listy', 'Wszystkie nasze listy.') + kafelki(LISTY)],
-  pointercrate: ['Pointercrate', pointercrate],
   aredl: ['Extremy', () => head('Nasza lista extremów', 'Od najtrudniejszego. Tylko to, co przeszliśmy.') +
     `<input id="q" placeholder="Szukaj levelu albo nicku..." aria-label="Szukaj">` +
-    (AREDL.map((l, i) => `<div class="card row item"><div class="num">#${i + 1}</div>
-      <div class="grow"><h3>${esc(l.nazwa)}</h3><div class="dim">${l.tworca ? 'by ' + esc(l.tworca) + ' · ' : ''}${l.aredl ? `AREDL #${l.aredl}` : '⚠️ nie ma na AREDL, sprawdź nazwę'} ${link(l.video, '· ▶ completion')}</div>${tags(l.gracze)}</div>
+    (AREDL.map((l, i) => `<div class="card row item"><div class="num">${top(l)}</div>
+      <div class="grow"><h3>${esc(l.nazwa)}</h3><div class="dim">${l.tworca ? 'by ' + esc(l.tworca) + ' · ' : ''}${l.aredl ? '' : '⚠️ nie ma na AREDL, sprawdź nazwę'} ${link(l.video, '· ▶ completion')}</div>${tags(l.gracze)}</div>
       <div class="pts">${points(i)} pkt</div></div>`).join('') || empty)],
 
-  pelna: ['AREDL', () => head('AREDL', `Cała lista classic: ${AREDL_PELNA.length} leveli. Zielone ktoś od nas przeszedł. Kliknij level.`) +
-    `<input id="q" placeholder="Szukaj levelu albo nicku..." aria-label="Szukaj">` +
-    AREDL_PELNA.map((n, i) => {
+  pelna: ['AREDL', () => {
+    widok = {wszystkie: AREDL_PELNA, rysuj: n => {
       const l = mapa.get(klucz(n));
-      return `<details class="card item${l ? ' done' : ''}"><summary><b class="num">#${i + 1}</b> ${esc(n)}${l ? ' ✅' : ''}</summary>
+      return `<details class="card${l ? ' done' : ''}"><summary><b class="num">${numer(n)}</b> ${esc(n)}${l ? ' ✅' : ''}</summary>
         <div class="kto">${l ? 'Przeszli: ' + tags(l.gracze) + ' ' + link(l.video, '▶ completion') : 'Nikt od nas jeszcze nie przeszedł.'}</div></details>`;
-    }).join('')],
+    }, tekst: n => n + ' ' + (mapa.get(klucz(n))?.gracze.join(' ') || '')};
+    return head('AREDL', `Cała lista classic: ${AREDL_PELNA.length} leveli. Zielone ktoś od nas przeszedł. Kliknij level.`) + szukajka();
+  }],
 
   ranking: ['Ranking', () => head('Ranking graczy', 'Liczy się sam z listy extremów.') +
     (ranking().map((g, i) => `<div class="card row"><div class="num">#${i + 1}</div>
-      <div class="grow"><h3>${osoba(g.nick)}</h3><div class="dim">extremy: ${g.ile} · hardest: ${esc(g.hardest)}</div></div>
+      <div class="grow"><h3>${osoba(g.nick)}</h3><div class="dim">extremy: ${g.ile} · hardest: ${esc(g.hardest)} (${g.miejsce})</div></div>
       <div class="pts">${g.pts} pkt</div></div>`).join('') || empty)],
 
   progres: ['Progresy', () => head('Aktualne progresy', 'Kto co teraz grinduje.') +
@@ -243,12 +303,12 @@ function upcoming() {
 }
 
 const MENU = ['listy', 'osoby', 'meetupy', 'gdtube'];
-const LISTY = ['pelna', 'aredl', 'pointercrate', 'deathlink', 'progres', 'plany', 'ranking'];
+const LISTY = ['pelna', 'aredl', 'deathlink', 'progres', 'plany', 'ranking'];
 
 const kafelki = klucze => `<div class="menu">${klucze.map(k =>
   `<a class="opt" href="#${k}"><i>${ikony[k][0]}</i><b>${pages[k][0]}</b><span>${ikony[k][1]}</span></a>`).join('')}</div>`;
 
-const ikony = {osoby:['👥','Profile wszystkich osób'], listy:['📋','Wszystkie nasze listy'], pointercrate:['😈','TOP 150 i nasze progresy'],
+const ikony = {osoby:['👥','Profile wszystkich osób'], listy:['📋','Wszystkie nasze listy'], 
   pelna:['📜','Cała lista AREDL'], aredl:['🔥','Extremy, które przeszliśmy'], ranking:['🏆','Kto ma najwięcej punktów'], progres:['📈','Kto co grinduje'],
   deathlink:['💀','Jeden ginie, giną wszyscy'], plany:['🎲','Wylosuj, w co grać'], meetupy:['📅','Spotkania i ogłoszenia'], gdtube:['🎬','Nasze filmiki']};
 
@@ -264,7 +324,8 @@ function show() {
     : key.startsWith('gracz/')
     ? '<a class="back" href="#osoby">← Osoby</a>' + profil(decodeURIComponent(key.slice(6)))
     : Object.hasOwn(pages, key) ? (LISTY.includes(key) ? '<a class="back" href="#listy">← Listy</a>' : '<a class="back" href="#">← Menu</a>') + pages[key][1]() : menu();
-  linijka();
+  strona = 0; fraza = '';
+  wyniki();
   scrollTo(0, 0);
 }
 
@@ -273,12 +334,24 @@ app.addEventListener('input', e => {
   const q = e.target.value.toLowerCase();
   app.querySelectorAll('.item').forEach(el => el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none');
 });
-app.addEventListener('change', e => { if (e.target.type === 'checkbox') linijka(); });
+app.addEventListener('input', e => {
+  if (e.target.id !== 's') return;
+  fraza = e.target.value.trim().toLowerCase(); strona = 0; wyniki();
+});
+app.addEventListener('change', e => {
+  if (e.target.tagName === 'SELECT') { strona = Number(e.target.value); wyniki(); }
+  if (e.target.type === 'checkbox') {
+    wybrane[e.target.checked ? 'add' : 'delete'](klucz(e.target.value));
+    app.querySelector('#licznik').textContent = wybrane.size;
+    app.querySelector('#status').textContent = 'Niezapisane zmiany.';
+  }
+});
 app.addEventListener('click', e => {
-  if (e.target.id === 'kopiuj') {
-    const t = app.querySelector('#linia'), b = e.target;
-    t.select();
-    navigator.clipboard.writeText(t.value).then(() => b.textContent = 'Skopiowane ✅', () => b.textContent = 'Zaznaczone, skopiuj ręcznie');
+  if (e.target.dataset.idz) { strona += Number(e.target.dataset.idz); wyniki(); }
+  if (e.target.id === 'zapisz') zapisz(e.target);
+  if (e.target.id === 'zapomnij') {
+    try { localStorage.removeItem(KLUCZ_TOKENA); } catch {}
+    app.querySelector('#status').textContent = 'Token usunięty z tej przeglądarki.';
   }
   if (e.target.id === 'los') {
     const p = PLANY[Math.floor(Math.random() * PLANY.length)];

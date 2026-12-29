@@ -5,8 +5,7 @@ const USTAWIENIA = {
 };
 
 // KTO CO PRZESZEDŁ. Jedna linijka = jedna osoba, nazwy leveli jak na AREDL.
-// Nie musisz pisać ręcznie: na stronie wejdź w Osoby > profil > "Wybierz przejścia",
-// zaznacz levele, skopiuj linijkę i podmień ją tutaj.
+// Najwygodniej: na stronie Osoby > profil > "Wybierz przejścia" > zaznacz > Zapisz.
 const PRZEJSCIA = {
   "Kuboiks": ["Unknown"],
   "Klapek": [],
@@ -59,12 +58,6 @@ const FILMY = [
   // { tytul: "Mój pierwszy extreme!", autor: "Gracz1", link: "https://youtu.be/XXXXXXXXXXX" },
 ];
 
-
-// POINTERCRATE: nasze progresy i przejścia. procent: 100 = przeszliśmy.
-// Nazwa levelu tak jak na liście (wielkość liter bez znaczenia). Jedna linijka = jeden gracz na jednym levelu.
-const POINTERCRATE_PROGRESY = [
-  // { level: "Acheron", gracz: "Kuba", procent: 64 },
-];
 
 // OSOBY: każdy ma swój profil. youtube = link do kanału (może być "").
 const GRACZE = [
