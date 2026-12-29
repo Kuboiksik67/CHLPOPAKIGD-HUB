@@ -28,6 +28,7 @@ const SZCZEGOLY = {
 };
 
 const PROGRES = [
+  {"gracz":"Toffitek","level":"Slaughterhouse","runy":"0-89","info":""},
   {"gracz":"Roman","level":"Sakupen Circles","info":"goated","runy":"0-42, 49-70, 58-100"},
 ];
 
