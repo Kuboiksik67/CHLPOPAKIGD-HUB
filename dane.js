@@ -1,6 +1,6 @@
 // Dane strony. Zapisuje je zakładka Edycja, można też poprawiać ręcznie.
 const USTAWIENIA = {
-  "haslo": "Nasze extremy, deathlinki, meetupy i filmiki w jednym miejscu.",
+  "haslo": "IgorMajewski",
 };
 
 const PRZEJSCIA = {
