@@ -75,7 +75,7 @@ zapisz = async function (przycisk) {
 const POLA = {
   MEETUPY: ['Meetupy', 'data:date tytul miejsce opis:area'],
   FILMY: ['Filmiki', 'tytul autor link'],
-  PROGRES: ['Progresy', 'gracz level runy info'],
+  PROGRES: ['Progresy', 'gracz level runy:runy info'],
   PLANY: ['Do przejścia', 'level trudnosc chetni:lista info'],
   DEATHLINK: ['Deathlink', 'level trudnosc ekipa:lista przeszli:checkbox best:number proby:number kat video'],
   GRACZE: ['Osoby', 'nick opis:area ulubiony sprzet discord kolor youtube aredl avatar:file'],
@@ -83,8 +83,18 @@ const POLA = {
 const ETYKIETY = {runy: 'runy, np. 0-39, 45-76', opis: 'o mnie', ulubiony: 'ulubiony level', sprzet: 'sprzęt (np. PC 240 Hz)', kolor: 'kolor profilu (np. #ff3fa4)', tytul: 'tytuł', trudnosc: 'trudność', chetni: 'chętni (po przecinku)', ekipa: 'osoby (po przecinku)',
   przeszli: 'przeszliśmy', proby: 'próby', kat: 'kto najczęściej ginie', avatar: 'zdjęcie profilowe', aredl: 'link do profilu AREDL', tworca: 'twórca'};
 
+const wierszRunu = (a = '', b = '') => `<div class="run">od <input type="number" min="0" max="100" step="any" value="${a}" aria-label="od"> do <input type="number" min="0" max="100" step="any" value="${b}" aria-label="do"> % <button type="button" data-usunrun aria-label="Usuń run">✕</button></div>`;
+const poleRunow = v => `<div class="pola-runow">runy${(runy({runy: v}).length ? runy({runy: v}) : [['', '']]).map(r => wierszRunu(...r)).join('')}<button type="button" data-dodajrun>+ Dodaj run</button></div>`;
+function zbierzRuny(f) {
+  return [...f.querySelectorAll('.run')].map(w => [...w.querySelectorAll('input')].map(i => i.value)).filter(([a, b]) => a !== '' || b !== '').map(([a, b]) => {
+    if (a === '' || b === '' || !(+a >= 0 && +b <= 100 && +a < +b)) throw new Error('Popraw run: "od" musi być mniejsze niż "do" (0-100).');
+    return `${+a}-${+b}`;
+  }).join(', ');
+}
+
 const pole = (opis, v) => {
   const [n, typ = 'text'] = opis.split(':'), e = ETYKIETY[n] || n;
+  if (typ === 'runy') return poleRunow(v);
   const input = typ === 'area' ? `<textarea name="${n}" rows="3">${esc(v)}</textarea>`
     : typ === 'checkbox' ? `<input type="checkbox" name="${n}"${v ? ' checked' : ''}>`
     : typ === 'file' ? `<input type="file" accept="image/*" name="${n}">`
@@ -93,7 +103,7 @@ const pole = (opis, v) => {
 };
 const formularz = (lista, x, i) => `<form class="card" data-lista="${lista}" data-i="${i}">
   <h3>${i < 0 ? '➕ Nowy wpis' : esc(x.nick || x.tytul || x.level)}</h3>
-  ${POLA[lista][1].split(' ').map(p => pole(p, x[p.split(':')[0]])).join('')}
+  ${POLA[lista][1].split(' ').map(p => pole(p, p === 'runy:runy' && !x.runy && x.procent ? `0-${x.procent}` : x[p.split(':')[0]])).join('')}
   <button>Zapisz</button>${i < 0 ? '' : ' <button name="usun" value="1">Usuń</button>'}</form>`;
 
 pages.edycja = ['Edycja', () => token()
@@ -149,7 +159,8 @@ app.addEventListener('submit', async e => {
       const stary = i < 0 ? null : DANE[lista][i], nowy = {...stary};
       for (const p of POLA[lista][1].split(' ')) {
         const [n, typ] = p.split(':'), el = f.elements[n];
-        if (typ === 'file') { if (el.files[0]) nowy[n] = await zmniejsz(el.files[0]); }
+        if (typ === 'runy') { nowy[n] = zbierzRuny(f); delete nowy.procent; }
+        else if (typ === 'file') { if (el.files[0]) nowy[n] = await zmniejsz(el.files[0]); }
         else nowy[n] = typ === 'checkbox' ? el.checked : typ === 'number' ? Number(el.value)
           : typ === 'lista' ? el.value.split(',').map(s => s.trim()).filter(Boolean) : el.value.trim();
       }
@@ -159,7 +170,9 @@ app.addEventListener('submit', async e => {
       await zmien('Edycja: ' + POLA[lista][0], d => {
         const j = stary ? d[lista].findIndex(x => JSON.stringify(x) === JSON.stringify(stary)) : -1;
         if (stary && j < 0) throw new Error('Wpis się zmienił, odśwież stronę.');
-        if (usun) d[lista].splice(j, 1);
+        const ten = lista === 'PROGRES' && !stary && d.PROGRES.find(x => x.gracz === nowy.gracz && klucz(x.level) === klucz(nowy.level));
+        if (ten) { ten.runy = [ten.runy || (ten.procent ? `0-${ten.procent}` : ''), nowy.runy].filter(Boolean).join(', '); delete ten.procent; ten.info = nowy.info || ten.info; }
+        else if (usun) d[lista].splice(j, 1);
         else if (stary) d[lista][j] = nowy;
         else d[lista].unshift(nowy);
         if (lista === 'GRACZE') {
@@ -174,6 +187,8 @@ app.addEventListener('submit', async e => {
   } catch (err) { alert(err.message); guzik.disabled = false; }
 });
 app.addEventListener('click', e => {
+  if ('dodajrun' in e.target.dataset) e.target.insertAdjacentHTML('beforebegin', wierszRunu());
+  if ('usunrun' in e.target.dataset) e.target.closest('.run').remove();
   if (e.target.id === 'wyloguj') { localStorage.removeItem(KLUCZ_TOKENA); show(); }
 });
 

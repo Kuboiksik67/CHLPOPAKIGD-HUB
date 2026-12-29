@@ -164,9 +164,18 @@ function runy(p) {
     .filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
   return r.length || !Number(p.procent) ? r : [[0, Math.min(100, Number(p.procent))]];
 }
-const pasek = p => `<div class="bar runy">${runy(p).map(([a, b], i) =>
-  `<span style="left:${a}%;width:${b - a}%;background:${KOLORY[i % KOLORY.length]}"></span>`).join('')}</div>
-  <div>${runy(p).map(([a, b], i) => `<span class="tag" style="color:${KOLORY[i % KOLORY.length]}">${a}-${b}%</span>`).join('') || '<span class="dim">Brak runów</span>'}</div>`;
+// runy, które się nakładają, trafiają na osobne paski
+function pasek(p) {
+  const paski = [];
+  runy(p).forEach(([a, b], i) => {
+    let tor = paski.find(t => t.koniec <= a);
+    if (!tor) paski.push(tor = {koniec: 0, html: ''});
+    tor.koniec = b;
+    tor.html += `<span style="left:${a}%;width:${b - a}%;background:${KOLORY[i % KOLORY.length]}"></span>`;
+  });
+  return (paski.map(t => `<div class="bar runy">${t.html}</div>`).join('') || '<div class="bar"></div>') +
+    `<div>${runy(p).map(([a, b], i) => `<span class="tag" style="color:${KOLORY[i % KOLORY.length]}">${a}-${b}%</span>`).join('') || '<span class="dim">Brak runów</span>'}</div>`;
+}
 
 const pages = {
   osoby: ['Osoby', () => head('Osoby', 'Kliknij osobę, żeby zobaczyć profil.') + `<div class="menu">${gracze().map(g => {
