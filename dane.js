@@ -1,6 +1,6 @@
 // Dane strony. Zapisuje je zakładka Edycja, można też poprawiać ręcznie.
 const USTAWIENIA = {
-  "haslo": "IgorMajewski",
+  "haslo": "Strona dla Prawdziwych Rozpierdalaczy Heweliusza 9",
 };
 
 const PRZEJSCIA = {
