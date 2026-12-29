@@ -16,7 +16,7 @@ const PRZEJSCIA = {
   "Toffitek": ["Zodiac", "Crystal", "Bloodbath", "Daydream", "Lone", "the super hotdog", "Sweater Weather", "Acu"],
   "Elbediyz": [],
   "ReksioNET": [],
-  "Mostagen": ["ECSTASY (Filqh)", "Warning", "JRJRJR", "Crowd Control", "OXI", "Melon River", "9blue", "niwa"],
+  "Mostagen": ["ECSTASY (Filqh)", "Warning", "JRJRJR", "Crowd Control", "OXI", "Melon River", "Cataclysm", "9blue", "niwa"],
   "Mr Pepco": [],
 };
 
