@@ -37,6 +37,7 @@ const DEATHLINK = [
 ];
 
 const MEETUPY = [
+  {"data":"2026-12-31","tytul":"SYLWESTER U ZDUNIAKA (PRZECINKA)","miejsce":"Dom Przecinka/Katowice","opis":""},
 ];
 
 const FILMY = [
