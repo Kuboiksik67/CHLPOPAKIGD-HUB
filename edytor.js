@@ -74,13 +74,13 @@ zapisz = async function (przycisk) {
 
 const POLA = {
   MEETUPY: ['Meetupy', 'data:date tytul miejsce opis:area'],
-  FILMY: ['Filmiki', 'tytul autor link'],
-  PROGRES: ['Progresy', 'gracz:osoba level runy:runy info'],
-  PLANY: ['Do przejścia', 'level trudnosc chetni:lista info'],
-  DEATHLINK: ['Deathlink', 'level trudnosc ekipa:lista przeszli:checkbox best:number proby:number kat video'],
+  FILMY: ['Filmiki', 'tytul autor:osoba link'],
+  PROGRES: ['Progresy', 'gracz:osoba level:level runy:runy info'],
+  PLANY: ['Do przejścia', 'level:level trudnosc chetni:lista info'],
+  DEATHLINK: ['Deathlink', 'level:level trudnosc ekipa:lista przeszli:checkbox best:number proby:number kat:osoba video'],
   GRACZE: ['Osoby', 'nick opis:area ulubiony sprzet discord kolor youtube aredl avatar:file'],
 };
-const ETYKIETY = {runy: 'runy, np. 0-39, 45-76', opis: 'o mnie', ulubiony: 'ulubiony level', sprzet: 'sprzęt (np. PC 240 Hz)', kolor: 'kolor profilu (np. #ff3fa4)', tytul: 'tytuł', trudnosc: 'trudność', chetni: 'chętni (po przecinku)', ekipa: 'osoby (po przecinku)',
+const ETYKIETY = {runy: 'runy, np. 0-39, 45-76', opis: 'o mnie', ulubiony: 'ulubiony level', sprzet: 'sprzęt (np. PC 240 Hz)', kolor: 'kolor profilu (np. #ff3fa4)', tytul: 'tytuł', trudnosc: 'trudność', chetni: 'chętni', ekipa: 'osoby',
   przeszli: 'przeszliśmy', proby: 'próby', kat: 'kto najczęściej ginie', avatar: 'zdjęcie profilowe', aredl: 'link do profilu AREDL', tworca: 'twórca'};
 
 const wierszRunu = (a = '', b = '') => `<div class="run">od <input type="number" min="0" max="100" step="any" value="${a}" aria-label="od"> do <input type="number" min="0" max="100" step="any" value="${b}" aria-label="do"> % <button type="button" data-usunrun aria-label="Usuń run">✕</button></div>`;
@@ -95,11 +95,14 @@ function zbierzRuny(f) {
 const pole = (opis, v) => {
   const [n, typ = 'text'] = opis.split(':'), e = ETYKIETY[n] || n;
   if (typ === 'runy') return poleRunow(v);
-  if (typ === 'osoba') return `<label>gracz<select name="${n}" required><option value="">Wybierz osobę</option>${gracze().map(g => `<option${g.nick === v ? ' selected' : ''}>${esc(g.nick)}</option>`).join('')}</select></label>`;
+  const nicki = [...new Set([...gracze().map(g => g.nick), ...[v].flat().filter(Boolean)])];
+  if (typ === 'osoba') return `<label>${e}<select name="${n}"${n === 'gracz' ? ' required' : ''}><option value="">Wybierz osobę</option>${nicki.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+  if (typ === 'lista') return `<div class="osoby">${e}: ${nicki.map(x => `<label><input type="checkbox" data-lista-osob="${n}" value="${esc(x)}"${[v].flat().includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
+  if (typ === 'level') return `<label>${e}<input name="${n}" list="levele" value="${esc(v)}" placeholder="Wybierz z AREDL" autocomplete="off" required></label>`;
   const input = typ === 'area' ? `<textarea name="${n}" rows="3">${esc(v)}</textarea>`
     : typ === 'checkbox' ? `<input type="checkbox" name="${n}"${v ? ' checked' : ''}>`
     : typ === 'file' ? `<input type="file" accept="image/*" name="${n}">`
-    : `<input type="${typ === 'lista' ? 'text' : typ}" name="${n}" value="${esc(Array.isArray(v) ? v.join(', ') : v)}">`;
+    : `<input type="${typ}" name="${n}" value="${esc(v)}">`;
   return `<label>${e}${input}</label>`;
 };
 const formularz = (lista, x, i) => `<form class="card" data-lista="${lista}" data-i="${i}">
@@ -160,10 +163,16 @@ app.addEventListener('submit', async e => {
       const stary = i < 0 ? null : DANE[lista][i], nowy = {...stary};
       for (const p of POLA[lista][1].split(' ')) {
         const [n, typ] = p.split(':'), el = f.elements[n];
+        if (typ === 'lista') { nowy[n] = [...f.querySelectorAll(`[data-lista-osob="${n}"]:checked`)].map(c => c.value); continue; }
+        if (typ === 'level' && !usun) {
+          const nr = miejsca.get(klucz(el.value));
+          if (!nr) throw new Error('Wybierz level z listy AREDL.');
+          nowy[n] = AREDL_PELNA[nr - 1]; continue;
+        }
         if (typ === 'runy') { nowy[n] = zbierzRuny(f); delete nowy.procent; }
         else if (typ === 'file') { if (el.files[0]) nowy[n] = await zmniejsz(el.files[0]); }
         else nowy[n] = typ === 'checkbox' ? el.checked : typ === 'number' ? Number(el.value)
-          : typ === 'lista' ? el.value.split(',').map(s => s.trim()).filter(Boolean) : el.value.trim();
+          : el.value.trim();
       }
       if (!usun && lista === 'GRACZE' && (!nowy.nick || DANE.GRACZE.some(g => g !== stary && g.nick === nowy.nick)))
         throw new Error('Nick jest pusty albo zajęty.');
@@ -212,7 +221,8 @@ removeEventListener('hashchange', show);
 show = () => {
   staryShow();
   const h = location.hash.slice(1);
-  if (h.startsWith('edytuj/')) app.innerHTML = '<a class="back" href="#edycja">← Edycja</a>' + edytuj(h.slice(7));
+  if (h.startsWith('edytuj/')) app.innerHTML = '<a class="back" href="#edycja">← Edycja</a>' + edytuj(h.slice(7)) +
+    `<datalist id="levele">${AREDL_PELNA.map((n, i) => `<option value="${esc(n)}">#${i + 1}</option>`).join('')}</datalist>`;
 };
 addEventListener('hashchange', show);
 if (token()) pobierz().then(x => { odswiez(x.dane); show(); }).catch(() => {});

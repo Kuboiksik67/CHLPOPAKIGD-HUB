@@ -163,17 +163,20 @@ function runy(p) {
     .filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
   return r.length || !Number(p.procent) ? r : [[0, Math.min(100, Number(p.procent))]];
 }
-// runy, które się nakładają, trafiają na osobne paski
+// jeden pasek: nakładający się run to kreska w miejscu startu i dalszy ciąg swoim kolorem
 function pasek(p) {
-  const paski = [];
-  runy(p).forEach(([a, b], i) => {
-    let tor = paski.find(t => t.koniec <= a);
-    if (!tor) paski.push(tor = {koniec: 0, html: ''});
-    tor.koniec = b;
-    tor.html += `<span style="left:${a}%;width:${b - a}%;background:${KOLORY[i % KOLORY.length]}"></span>`;
+  const r = runy(p), kolor = i => KOLORY[i % KOLORY.length];
+  const kawalek = (a, szer, i, klasa = '') => `<span class="${klasa}" style="left:${a}%;width:${szer};background:${kolor(i)}"></span>`;
+  let koniec = 0, pola = '', kreski = '';
+  r.forEach(([a, b], i) => {
+    if (a < koniec) {
+      kreski += kawalek(a, '4px', i, 'kreska');
+      if (b < koniec) kreski += kawalek(b, '4px', i, 'kreska');
+    }
+    if (b > koniec) { const od = Math.max(a, koniec); pola += kawalek(od, `${b - od}%`, i); koniec = b; }
   });
-  return (paski.map(t => `<div class="bar runy">${t.html}</div>`).join('') || '<div class="bar"></div>') +
-    `<div>${runy(p).map(([a, b], i) => `<span class="tag" style="color:${KOLORY[i % KOLORY.length]}">${a}-${b}%</span>`).join('') || '<span class="dim">Brak runów</span>'}</div>`;
+  return `<div class="bar runy">${pola}${kreski}</div>
+    <div>${r.map(([a, b], i) => `<span class="tag" style="color:${kolor(i)}">${a}-${b}%</span>`).join('') || '<span class="dim">Brak runów</span>'}</div>`;
 }
 
 const pages = {
@@ -194,7 +197,7 @@ const pages = {
       return `<details class="card${l ? ' done' : ''}"><summary><b class="num">${numer(n)}</b> ${esc(n)}${l ? ' ✅' : ''}</summary>
         <div class="kto">${l ? 'Przeszli: ' + tags(l.gracze) + ' ' + link(l.video, '▶ completion') : 'Nikt od nas jeszcze nie przeszedł.'}</div></details>`;
     }, tekst: n => n + ' ' + (mapa.get(klucz(n))?.gracze.join(' ') || '')};
-    return head('AREDL', `Cała lista classic: ${AREDL_PELNA.length} leveli. Zielone ktoś od nas przeszedł. Kliknij level.`) + szukajka();
+    return head('AREDL', `Zrobione: ${AREDL.filter(l => l.aredl).length} / ${AREDL_PELNA.length}. Zielone ktoś od nas przeszedł. Kliknij level.`) + szukajka();
   }],
 
   ranking: ['Ranking', () => head('Ranking graczy', 'Liczy się sam z listy extremów.') +
@@ -282,7 +285,7 @@ app.addEventListener('input', e => {
 });
 app.addEventListener('change', e => {
   if (e.target.tagName === 'SELECT') { strona = Number(e.target.value); wyniki(); }
-  if (e.target.type === 'checkbox') {
+  if (e.target.closest('.pick')) {
     wybrane[e.target.checked ? 'add' : 'delete'](klucz(e.target.value));
     app.querySelector('#licznik').textContent = wybrane.size;
     app.querySelector('#status').textContent = 'Niezapisane zmiany.';
